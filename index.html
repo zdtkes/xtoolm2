@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>xTool M2 國小創客互動教學手冊 — 20W・3W・噴墨・旋轉</title>
+  <meta name="description" content="專為國小低、中、高年級與學校教師打造的 xTool M2 互動教學網頁，收錄四大模組操作訣竅、40 門高評價熱門課程（含材料、操作順序與安全須知）、安全自檢測驗與備課清單。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="回到頂部">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M8 9h8"></path>
+            <path d="M12 9v6"></path>
+            <circle cx="12" cy="17" r="1"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">xTool M2 創客教學</span>
+      </a>
+
+      <nav class="main-nav" aria-label="主導覽">
+        <a href="#modules">四大模組</a>
+        <a href="#courses">分齡課程</a>
+        <a href="#safety">安全須知</a>
+        <a href="#references">參考資料</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-ghost btn-basket" id="openBasketBtn" aria-label="開啟備課材料清單">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+            <path d="M9 12h6"></path>
+            <path d="M9 16h4"></path>
+          </svg>
+          <span class="btn-label-desktop">備課清單</span>
+          <span class="basket-count" id="basketCount">0</span>
+        </button>
+        <button type="button" class="btn-primary" id="openQuizBtn">安全自檢</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">一機四模，把國小創客課從手繪帶進實體製作</h1>
+          <p class="hero-lead">
+            完整整理 xTool M2 <strong>20W 藍光雷射、3W 紅外線雷射、CMYK 噴墨與 RA3 旋轉軸</strong>操作訣竅，收錄低／中／高年級與教師共 <strong>40 門高評價熱門課程</strong>，每課詳列材料、步驟與安全紅線。
+          </p>
+          <div class="hero-actions">
+            <a href="#courses" class="btn-primary btn-lg">瀏覽 40 門課程</a>
+            <a href="#modules" class="btn-secondary btn-lg">查看模組訣竅</a>
+          </div>
+          <dl class="hero-metrics">
+            <div class="metric-item">
+              <dt>教學模組</dt>
+              <dd class="mono">4</dd>
+            </div>
+            <div class="metric-item">
+              <dt>精選課程</dt>
+              <dd class="mono">40</dd>
+            </div>
+            <div class="metric-item">
+              <dt>教學階段</dt>
+              <dd class="mono">4</dd>
+            </div>
+            <div class="metric-item">
+              <dt>安全等級</dt>
+              <dd class="mono">Class 1</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-media-frame">
+            <img src="assets/hero-xtool-m2.jpg" alt="xTool M2 桌面複合雷射與噴墨創作機於明亮國小創客教室實景" class="hero-img" />
+            <!-- Interactive Hotspots -->
+            <button type="button" class="hotspot" style="top: 26%; left: 38%;" data-module-jump="20w" aria-label="查看 20W 藍光雷射模組訣竅">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-label">20W 藍光切割</span>
+            </button>
+            <button type="button" class="hotspot" style="top: 63%; left: 66%;" data-module-jump="3w" aria-label="查看 3W 紅外線雷射模組訣竅">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-label">3W 紅外線金屬</span>
+            </button>
+            <button type="button" class="hotspot" style="top: 74%; left: 26%;" data-module-jump="inkjet" aria-label="查看 CMYK 噴墨模組訣竅">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-label">CMYK 彩印貼紙</span>
+            </button>
+            <button type="button" class="hotspot" style="top: 49%; left: 82%;" data-module-jump="rotary" aria-label="查看 RA3 旋轉軸配件訣竅">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-label">RA3 旋轉曲面</span>
+            </button>
+          </div>
+          <p class="hero-caption">點擊圖上標記可快速跳至對應模組的操作訣竅與建議參數。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Mastery Section -->
+    <section class="section" id="modules">
+      <div class="container">
+        <div class="section-head">
+          <h2>四大模組操作訣竅</h2>
+          <p class="section-desc">依據課程需求切換對應工具頭；每次更換模組後，務必同步更新 XCS 軟體設定並重新測距。</p>
+        </div>
+
+        <div class="module-tabs" role="tablist" aria-label="選擇 xTool M2 模組" id="moduleTabs">
+          <!-- Rendered by app.js -->
+        </div>
+
+        <div class="module-panel" id="modulePanel" role="tabpanel" aria-live="polite">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Course Catalog Section -->
+    <section class="section section-alt" id="courses">
+      <div class="container">
+        <div class="section-head">
+          <h2>分齡熱門課程（共 40 門）</h2>
+          <p class="section-desc">國小低、中、高年級與學校教師各精選 10 門高評價或近期熱門課程。點擊任意課程開啟完整教案與互動步驟清單。</p>
+        </div>
+
+        <div class="stage-tabs" role="tablist" aria-label="選擇教學階段" id="stageTabs">
+          <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage="low">
+            <span class="stage-name">國小低年級</span>
+            <span class="stage-meta mono">1–2 年級 · 10 門</span>
+          </button>
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="mid">
+            <span class="stage-name">國小中年級</span>
+            <span class="stage-meta mono">3–4 年級 · 10 門</span>
+          </button>
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="high">
+            <span class="stage-name">國小高年級</span>
+            <span class="stage-meta mono">5–6 年級 · 10 門</span>
+          </button>
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="teacher">
+            <span class="stage-name">學校老師</span>
+            <span class="stage-meta mono">備課研習 · 11 門</span>
+          </button>
+        </div>
+
+        <div class="course-toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="search" id="courseSearch" class="search-input" placeholder="搜尋課程名稱、材料或主題（例如：書籤、保溫瓶、貼紙）" aria-label="搜尋課程" />
+          </div>
+
+          <div class="filter-group" role="group" aria-label="依模組篩選">
+            <button type="button" class="filter-chip is-active" data-mod-filter="all">全部模組</button>
+            <button type="button" class="filter-chip" data-mod-filter="20w">20W 藍光</button>
+            <button type="button" class="filter-chip" data-mod-filter="3w">3W 紅外線</button>
+            <button type="button" class="filter-chip" data-mod-filter="inkjet">CMYK 噴墨</button>
+            <button type="button" class="filter-chip" data-mod-filter="rotary">RA3 旋轉</button>
+          </div>
+
+          <select id="courseSort" class="sort-select" aria-label="課程排序">
+            <option value="rank">綜合推薦順序</option>
+            <option value="rating">評價最高優先</option>
+            <option value="duration">節數由短到長</option>
+          </select>
+        </div>
+
+        <div class="catalog-status">
+          <span id="catalogCountText">顯示 10 門課程</span>
+          <button type="button" class="link-btn" id="showAllToggle">檢視全部 40 門課程</button>
+        </div>
+
+        <div class="course-grid" id="courseGrid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety Protocol Section -->
+    <section class="section" id="safety">
+      <div class="container">
+        <div class="section-head">
+          <h2>教室安全須知與分級管理</h2>
+          <p class="section-desc">密閉狀態下為 Class 1 安全等級；加裝增高座與旋轉軸時必須切換至高戒備防護規範。</p>
+        </div>
+
+        <div class="safety-grid">
+          <div class="safety-block safety-preflight">
+            <div class="block-head">
+              <h3>開機前 6 項快速檢查</h3>
+              <span class="mono preflight-progress" id="preflightProgress">0 / 6</span>
+            </div>
+            <ul class="checklist" id="preflightList">
+              <!-- Rendered by app.js -->
+            </ul>
+            <div class="preflight-actions">
+              <button type="button" class="btn-secondary btn-sm" id="resetPreflightBtn">重設勾選</button>
+              <button type="button" class="btn-primary btn-sm" id="openQuizBtnInline">開始 5 題安全測驗</button>
+            </div>
+          </div>
+
+          <div class="safety-block safety-banned">
+            <div class="block-head">
+              <h3>嚴禁放入機台之材質紅線</h3>
+              <span class="danger-tag">零容忍</span>
+            </div>
+            <div class="banned-list" id="bannedList">
+              <!-- Rendered by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <div class="role-table-wrap">
+          <h3 class="sub-heading">學生與教師操作權限分工表</h3>
+          <div class="table-scroll">
+            <table class="role-table">
+              <thead>
+                <tr>
+                  <th>教學階段</th>
+                  <th>可參與操作</th>
+                  <th>禁止獨立執行</th>
+                  <th>監督機制</th>
+                </tr>
+              </thead>
+              <tbody id="roleMatrixBody">
+                <!-- Rendered by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- References & Disclaimer Section -->
+    <section class="section section-alt" id="references">
+      <div class="container">
+        <div class="section-head">
+          <h2>參考資料、官方指南與免責聲明</h2>
+          <p class="section-desc">本網頁整理之規格與操作流程引用自 xTool 官方公開技術文件，並針對國小創客課堂進行教學化改寫。</p>
+        </div>
+
+        <div class="ref-grid">
+          <div class="ref-block">
+            <h3>官方技術手冊與教學資源</h3>
+            <ul class="ref-link-list">
+              <li>
+                <a href="https://support.xtool.com/" target="_blank" rel="noopener noreferrer">
+                  <span class="ref-link-title">xTool 官方支援中心（搜尋「M2」取得最新手冊、3W / 噴墨 / RA3 說明書）</span>
+                  <span class="ref-link-meta mono">support.xtool.com</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.xtool.com/" target="_blank" rel="noopener noreferrer">
+                  <span class="ref-link-title">xTool 官方網站（軟體 XCS 下載、學院課程與規格資訊）</span>
+                  <span class="ref-link-meta mono">www.xtool.com</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.youtube.com/results?search_query=xTool+M2+setup+calibration+official" target="_blank" rel="noopener noreferrer">
+                  <span class="ref-link-title">YouTube 教學搜尋：xTool M2 開箱、安裝與校準</span>
+                  <span class="ref-link-meta mono">youtube.com · xTool M2 setup calibration</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.youtube.com/results?search_query=xTool+M2+CMYK+inkjet+module+tutorial" target="_blank" rel="noopener noreferrer">
+                  <span class="ref-link-title">YouTube 教學搜尋：xTool M2 CMYK 噴墨與 Print-Then-Cut</span>
+                  <span class="ref-link-meta mono">youtube.com · CMYK inkjet module tutorial</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.youtube.com/results?search_query=xTool+M2+3W+infrared+laser+metal+engraving" target="_blank" rel="noopener noreferrer">
+                  <span class="ref-link-title">YouTube 教學搜尋：xTool M2 3W 紅外線雷射金屬雕刻</span>
+                  <span class="ref-link-meta mono">youtube.com · 3W infrared laser metal engraving</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.youtube.com/results?search_query=xTool+M2+RA3+Lite+rotary+attachment+tutorial" target="_blank" rel="noopener noreferrer">
+                  <span class="ref-link-title">YouTube 教學搜尋：xTool M2 + RA3 Lite 旋轉軸與馬克杯雕刻</span>
+                  <span class="ref-link-meta mono">youtube.com · RA3 Lite rotary attachment</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ref-block">
+            <h3>參數免責聲明與示範資料說明</h3>
+            <ul class="disclaimer-list">
+              <li><strong>參數僅供起點參考：</strong>各模組與課程列出之功率、速度與線密度（LPC）受木板含水率、耗材品牌、環境溫濕度及抽風效率影響。批次開課前，請務必先以邊角料製作測試矩陣卡（<code>tch-01</code>）確認。</li>
+              <li><strong>評分與熱度為教學示範值：</strong>課程卡片上的星等分數、評價則數與「評價最高／近期熱門」標籤，係依據國小創客常見實作題型整理編寫，供瀏覽與排序參考，非特定網站即時統計排行。</li>
+              <li><strong>起手 SVG 模板說明：</strong>本網頁下載之 <code>.svg</code> 檔案為自動產生之標準尺寸與圖層框線檔（紅線切割／綠框彩印／藍線對齊），可直接匯入 xTool Creative Space（XCS）後替換為學生作品。</li>
+              <li><strong>安全責任提醒：</strong>所有雷射與增高座／旋轉軸操作皆須遵守官方安全規範與校內設備管理辦法；嚴禁加工 PVC、含氯材質及不明鍍層物品。</li>
+            </ul>
+
+            <div class="takedown-box">
+              <strong>著作權與下架聯絡窗口</strong>
+              <p>本網頁僅供國小校內創客教學與教師備課交流使用。若任何官方或原作者認為內容或連結引用不妥並希望修正或下架，請來信通知，我們將於收到後儘速處理：</p>
+              <a href="mailto:zd@tkes.chc.edu.tw" class="mono takedown-mail">zd@tkes.chc.edu.tw</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>xTool M2 國小創客互動教學手冊</strong>
+        <p class="footer-note">建議實際參數仍依教室木板含水率、耗材品牌與排風狀況先做小樣測試。原作者修正／下架聯絡：<a href="mailto:zd@tkes.chc.edu.tw" class="footer-mail">zd@tkes.chc.edu.tw</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="#modules">四大模組</a>
+        <a href="#courses">分齡課程</a>
+        <a href="#safety">安全須知</a>
+        <a href="#references">參考資料</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Course Detail Drawer -->
+  <div class="overlay" id="drawerOverlay" hidden></div>
+  <aside class="drawer" id="courseDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <div class="drawer-meta-top" id="drawerMetaTop"></div>
+        <h2 id="drawerTitle"></h2>
+      </div>
+      <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="關閉教案視窗">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody">
+      <!-- Rendered by app.js -->
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="btn-secondary" id="drawerBasketBtn">加入備課清單</button>
+      <button type="button" class="btn-secondary" id="drawerPrintBtn">列印本課教案</button>
+      <button type="button" class="btn-primary" id="drawerNextBtn">下一門課程</button>
+    </div>
+  </aside>
+
+  <!-- Prep Basket Drawer -->
+  <aside class="drawer drawer-narrow" id="basketDrawer" role="dialog" aria-modal="true" aria-labelledby="basketTitle" hidden>
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <h2 id="basketTitle">老師備課材料清單</h2>
+      </div>
+      <button type="button" class="icon-close" id="closeBasketBtn" aria-label="關閉備課清單">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="basketBody">
+      <!-- Rendered by app.js -->
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="btn-secondary" id="clearBasketBtn">清空清單</button>
+      <button type="button" class="btn-primary" id="copyBasketBtn">複製採購文字</button>
+    </div>
+  </aside>
+
+  <!-- Safety Quiz Modal -->
+  <div class="modal" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle" hidden>
+    <div class="modal-header">
+      <h2 id="quizTitle">課前 3 分鐘安全自檢測驗</h2>
+      <button type="button" class="icon-close" id="closeQuizBtn" aria-label="關閉安全測驗">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body" id="quizBody">
+      <!-- Rendered by app.js -->
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Scripts (classic tags for zero-CORS file:// compatibility) -->
+  <script src="data/modules.js"></script>
+  <script src="data/courses-students.js"></script>
+  <script src="data/courses-teacher.js"></script>
+  <script src="data/templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
